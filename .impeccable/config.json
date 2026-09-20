@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "/Users/carolinebrooks/Desktop/caroline-jake-lp-website/index.html"
+        ],
+        "createdAt": "2026-09-20T23:26:35.076Z",
+        "reason": "Design prototype uses uppercase exclusively for short labels (dates, venue names, nav items, dress codes) — not body paragraphs"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "/Users/carolinebrooks/Desktop/caroline-jake-lp-website/index.html"
+        ],
+        "createdAt": "2026-09-20T23:26:56.993Z",
+        "reason": "Underline-style form inputs intentionally use zero horizontal padding with only a bottom border — no visible container to be cramped against. Bordered textareas fixed to 16px horizontal padding."
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "/Users/carolinebrooks/Desktop/caroline-jake-lp-website/index.html"
+        ],
+        "createdAt": "2026-09-20T23:30:02.426Z",
+        "reason": "Logo monogram used as intentional low-opacity decorative watermark via blend modes, matching the design prototype"
+      }
+    ]
+  }
+}

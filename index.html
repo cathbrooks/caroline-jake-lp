@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caroline & Jake — September 5, 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:translateY(0) } }
+@keyframes fadeUp { from { opacity:0 } to { opacity:1 } }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { margin:0; background:#EEE4C0; font-family:Cormorant,serif; }
+a { color:#741630; text-decoration:none; }
+a:hover { color:#555634; }
+::selection { background:#CDD278; color:#282A16; }
+.page { display:none; animation:fadeIn 0.5s ease; }
+.page.active { display:block; }
+input, textarea, select, button { font-family:inherit; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav style="position:sticky;top:0;z-index:100;background:#EEE4C0;border-bottom:1px solid rgba(40,42,22,0.12)">
+<div style="max-width:1400px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:center;position:relative">
+<a href="#" onclick="navigate('home');return false" style="display:flex;align-items:baseline;gap:8px;text-decoration:none">
+<span style="font-family:'Cormorant',serif;font-size:15px;color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600">Caroline</span>
+<span style="font-family:Cormorant,serif;font-size:14px;color:#741630;font-style:italic;font-weight:300">and</span>
+<span style="font-family:'Cormorant',serif;font-size:15px;color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600">Jake</span>
+</a>
+<button onclick="toggleMenu()" style="position:absolute;right:32px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;align-items:center" aria-label="Menu">
+<span style="display:block;width:24px;height:1.5px;background:#741630"></span>
+<span style="display:block;width:24px;height:1.5px;background:#741630"></span>
+<span style="display:block;width:24px;height:1.5px;background:#741630"></span>
+</button>
+</div>
+</nav>
+
+<!-- MENU OVERLAY -->
+<div id="menuOverlay" style="display:none;position:fixed;inset:0;z-index:200;background:#EEE4C0;flex-direction:column;align-items:center;justify-content:center;gap:36px;animation:fadeUp 0.25s ease">
+<button onclick="toggleMenu()" style="position:absolute;top:20px;right:32px;background:none;border:none;cursor:pointer;padding:8px">
+<span style="font-family:Cormorant,serif;font-size:28px;color:#741630;font-weight:300;line-height:1">✕</span>
+</button>
+<a href="#" onclick="navigate('home');return false" style="font-family:'Cormorant',serif;font-size:clamp(16px,2.5vw,20px);color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-decoration:none">Home</a>
+<a href="#" onclick="navigate('story');return false" style="font-family:'Cormorant',serif;font-size:clamp(16px,2.5vw,20px);color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-decoration:none">Our Story</a>
+<a href="#" onclick="navigate('schedule');return false" style="font-family:'Cormorant',serif;font-size:clamp(16px,2.5vw,20px);color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-decoration:none">Schedule</a>
+<a href="#" onclick="navigate('hotels');return false" style="font-family:'Cormorant',serif;font-size:clamp(16px,2.5vw,20px);color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-decoration:none">Hotels &amp; Travel</a>
+<a href="#" onclick="navigate('registry');return false" style="font-family:'Cormorant',serif;font-size:clamp(16px,2.5vw,20px);color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-decoration:none">Registry</a>
+<a href="#" onclick="navigate('activities');return false" style="font-family:'Cormorant',serif;font-size:clamp(16px,2.5vw,20px);color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-decoration:none">Things to Do</a>
+<a href="#" onclick="navigate('faq');return false" style="font-family:'Cormorant',serif;font-size:clamp(16px,2.5vw,20px);color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-decoration:none">FAQ</a>
+<a href="#" onclick="navigate('rsvp');return false" style="font-family:'Cormorant',serif;font-size:clamp(16px,2.5vw,20px);color:#741630;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-decoration:none">RSVP</a>
+</div>
+
+<!-- ══ HOME ══ -->
+<div id="page-home" class="page active">
+<!-- Hero -->
+<div style="min-height:calc(100vh - 65px);background:#282A16;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 24px;position:relative">
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+<span style="font-family:monospace;font-size:11px;color:rgba(238,228,192,0.15);text-transform:uppercase;letter-spacing:2px">engagement photo</span>
+</div>
+<div style="position:relative;z-index:1">
+<img src="./assets/logo.jpg" style="width:clamp(80px,14vw,120px);height:auto;mix-blend-mode:screen;opacity:0.25;margin-bottom:40px" alt="">
+<p style="font-size:clamp(11px,1.4vw,13px);letter-spacing:0.3em;text-transform:uppercase;color:#CDD278;margin:0 0 32px;font-weight:400">September Fifth, Two Thousand Twenty-Seven</p>
+<h1 style="font-family:'Cormorant',serif;font-size:clamp(48px,11vw,100px);color:#EEE4C0;margin:0;line-height:1;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Caroline</h1>
+<p style="font-style:italic;font-size:clamp(20px,3.5vw,32px);color:#CDD278;margin:8px 0;font-weight:300">&amp;</p>
+<h1 style="font-family:'Cormorant',serif;font-size:clamp(48px,11vw,100px);color:#EEE4C0;margin:0;line-height:1;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Jake</h1>
+<p style="font-size:clamp(11px,1.4vw,13px);letter-spacing:0.3em;text-transform:uppercase;color:#A6C0D9;margin:36px 0 0;font-weight:400">Lake Placid · New York</p>
+</div>
+</div>
+<!-- Invitation -->
+<div style="background:#EEE4C0;padding:clamp(80px,12vw,140px) 24px;text-align:center">
+<p style="font-size:clamp(11px,1.2vw,13px);letter-spacing:0.3em;text-transform:uppercase;color:#741630;margin:0 0 48px;font-weight:500">Dear Friends</p>
+<h2 style="font-family:'Cormorant',serif;font-size:clamp(32px,6vw,72px);color:#741630;margin:0 auto;line-height:1.15;font-weight:600;letter-spacing:0.08em;max-width:900px;text-transform:uppercase">Please join us to celebrate our wedding on September 5, 2027</h2>
+<div style="margin-top:48px">
+<p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.2em;text-transform:uppercase;color:#741630;margin:0;font-weight:400;line-height:2">Lake Placid, New York</p>
+<p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.2em;text-transform:uppercase;color:#741630;margin:0;font-weight:400;line-height:2">Reception to Follow</p>
+<p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.2em;text-transform:uppercase;color:#741630;margin:0;font-weight:400;line-height:2">Formal Attire</p>
+</div>
+<p style="font-size:clamp(14px,1.5vw,17px);color:#741630;margin:48px auto 0;max-width:680px;line-height:1.9;font-weight:400;letter-spacing:0.02em">When we imagined gathering our favorite people to celebrate this season of our lives, we knew it had to be somewhere that invited long conversations, shared meals, and a sense of ease. We can't wait to welcome you to Lake Placid.</p>
+</div>
+<!-- Can't Make It -->
+<div style="background:#282A16;padding:clamp(48px,8vw,80px) 24px;text-align:center">
+<div id="cantMakeItSuccess" style="display:none;animation:fadeIn 0.4s ease;padding:20px 0">
+<div style="width:56px;height:56px;border-radius:50%;border:2px solid #CDD278;display:inline-flex;align-items:center;justify-content:center;margin-bottom:24px">
+<span style="font-size:28px;color:#CDD278;line-height:1">✓</span>
+</div>
+<p style="font-size:clamp(16px,1.8vw,20px);color:#EEE4C0;margin:0;line-height:1.7;font-weight:300;max-width:480px;display:inline-block">Thank you for letting us know — you will be missed dearly.</p>
+</div>
+<div id="cantMakeItForm" style="animation:fadeIn 0.35s ease;max-width:440px;margin:0 auto">
+<p style="font-family:'Cormorant',serif;font-size:clamp(20px,3.5vw,32px);color:#EEE4C0;margin:0 0 36px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600">Can't make it?</p>
+<form onsubmit="submitCantMakeIt(event)">
+<div style="display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+<label style="flex:1;min-width:180px;text-align:left">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#CDD278;font-weight:400">First Name *</span>
+<input type="text" id="cmFirstName" required style="display:block;border:none;border-bottom:1px solid rgba(238,228,192,0.25);background:transparent;font-family:Cormorant,serif;font-size:18px;padding:12px 0;width:100%;color:#EEE4C0;box-sizing:border-box;outline:none">
+</label>
+<label style="flex:1;min-width:180px;text-align:left">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#CDD278;font-weight:400">Last Name *</span>
+<input type="text" id="cmLastName" required style="display:block;border:none;border-bottom:1px solid rgba(238,228,192,0.25);background:transparent;font-family:Cormorant,serif;font-size:18px;padding:12px 0;width:100%;color:#EEE4C0;box-sizing:border-box;outline:none">
+</label>
+</div>
+<label style="display:block;margin-bottom:28px;text-align:left">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#CDD278;font-weight:400">Comment (optional)</span>
+<textarea id="cmComment" style="display:block;border:1px solid rgba(238,228,192,0.15);background:transparent;font-family:Cormorant,serif;font-size:16px;padding:14px 16px;width:100%;color:#EEE4C0;box-sizing:border-box;outline:none;min-height:72px;resize:vertical;margin-top:8px;border-radius:4px"></textarea>
+</label>
+<label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:32px;cursor:pointer;text-align:left">
+<input type="checkbox" id="cmConfirm" required style="margin-top:3px;accent-color:#741630;width:16px;height:16px;flex:none">
+<span style="font-size:clamp(13px,1.3vw,15px);color:#EEE4C0;line-height:1.6;font-weight:300">By clicking here, I'm confirming I won't be able to make it.</span>
+</label>
+<button type="submit" style="padding:14px 48px;background:#741630;border:1px solid #741630;border-radius:100px;color:#EEE4C0;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s" onmouseover="this.style.background='#8c1b3a'" onmouseout="this.style.background='#741630'">Submit</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- ══ OUR STORY ══ -->
+<div id="page-story" class="page">
+<div style="padding:0 clamp(16px,4vw,60px)">
+<div style="width:100%;aspect-ratio:16/9;max-height:65vh;background:#555634;border-radius:0 0 clamp(120px,20vw,300px) clamp(120px,20vw,300px);overflow:hidden;display:flex;align-items:center;justify-content:center">
+<span style="font-family:monospace;font-size:11px;color:rgba(238,228,192,0.3);text-transform:uppercase;letter-spacing:2px">couple photo</span>
+</div>
+</div>
+<div style="max-width:680px;margin:0 auto;padding:clamp(60px,10vw,120px) 24px;text-align:center">
+<p style="font-size:clamp(11px,1.2vw,13px);letter-spacing:0.3em;text-transform:uppercase;color:#741630;margin:0 0 24px;font-weight:500">Our Love Story</p>
+<h2 style="font-family:'Cormorant',serif;font-size:clamp(36px,7vw,64px);color:#741630;margin:0;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;line-height:1.15">How We Met</h2>
+<div style="width:40px;height:1px;background:#741630;margin:36px auto"></div>
+<p style="font-size:clamp(16px,1.6vw,19px);color:#282A16;margin:36px 0 0;line-height:1.9;font-weight:400">We'll share our story here soon. Check back for the tale of how two people found each other and decided to spend forever together in the beautiful Adirondacks.</p>
+</div>
+<div style="max-width:520px;margin:0 auto;padding:0 24px 100px">
+<div style="border-top:1px solid rgba(116,22,48,0.15);padding-top:48px">
+<div style="text-align:center;margin-bottom:48px">
+<p style="font-size:clamp(11px,1.2vw,12px);letter-spacing:0.25em;text-transform:uppercase;color:#741630;margin:0 0 12px;font-weight:500">First Met</p>
+<p style="font-size:17px;color:#282A16;margin:0;line-height:1.7;font-weight:300">The story of how it all began...</p>
+</div>
+<div style="width:100%;height:1px;background:rgba(116,22,48,0.1)"></div>
+<div style="text-align:center;margin:48px 0">
+<p style="font-size:clamp(11px,1.2vw,12px);letter-spacing:0.25em;text-transform:uppercase;color:#741630;margin:0 0 12px;font-weight:500">First Date</p>
+<p style="font-size:17px;color:#282A16;margin:0;line-height:1.7;font-weight:300">When sparks really flew...</p>
+</div>
+<div style="width:100%;height:1px;background:rgba(116,22,48,0.1)"></div>
+<div style="text-align:center;margin-top:48px">
+<p style="font-size:clamp(11px,1.2vw,12px);letter-spacing:0.25em;text-transform:uppercase;color:#741630;margin:0 0 12px;font-weight:500">The Proposal</p>
+<p style="font-size:17px;color:#282A16;margin:0;line-height:1.7;font-weight:300">The moment that changed everything...</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ══ SCHEDULE ══ -->
+<div id="page-schedule" class="page">
+<div id="scheduleEvents"></div>
+</div>
+
+<!-- ══ HOTELS & TRAVEL ══ -->
+<div id="page-hotels" class="page">
+<div style="background:#555634;padding:clamp(80px,12vw,140px) 24px;text-align:center">
+<p style="font-size:clamp(11px,1.2vw,13px);letter-spacing:0.3em;text-transform:uppercase;color:#CDD278;margin:0 0 20px;font-weight:400">Fly On In</p>
+<h2 style="font-family:'Cormorant',serif;font-size:clamp(36px,7vw,72px);color:#EEE4C0;margin:0;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;line-height:1.1">To Lake Placid</h2>
+<div style="margin-top:36px">
+<p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:#EEE4C0;margin:0;font-weight:400;line-height:2.2">Adirondack Regional Airport (SLK) — 20 min</p>
+<p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:#EEE4C0;margin:0;font-weight:400;line-height:2.2">Albany International (ALB) — 2.5 hr drive</p>
+<p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:#EEE4C0;margin:0;font-weight:400;line-height:2.2">~5 hours from New York City or Boston</p>
+</div>
+</div>
+<div style="height:1px;background:rgba(238,228,192,0.15)"></div>
+<div style="background:#555634;padding:clamp(60px,8vw,100px) 24px">
+<p style="font-size:clamp(11px,1.2vw,13px);letter-spacing:0.3em;text-transform:uppercase;color:#CDD278;margin:0 0 20px;font-weight:400;text-align:center">Stay With Us</p>
+<div id="hotelCards" style="display:flex;flex-wrap:wrap;gap:0;max-width:1200px;margin:0 auto"></div>
+<p style="font-size:clamp(13px,1.3vw,15px);color:rgba(238,228,192,0.5);margin:48px 0 0;text-align:center;font-weight:300;letter-spacing:0.05em">Please book before July 15, 2027 to secure the group rate</p>
+</div>
+</div>
+
+<!-- ══ REGISTRY ══ -->
+<div id="page-registry" class="page">
+<div style="min-height:70vh;background:#555634;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(80px,12vw,140px) 32px;position:relative">
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+<span style="font-family:monospace;font-size:11px;color:rgba(238,228,192,0.15);text-transform:uppercase;letter-spacing:2px">photo</span>
+</div>
+<div style="position:relative;z-index:1;max-width:800px">
+<h2 style="font-family:'Cormorant',serif;font-size:clamp(36px,7vw,72px);color:#EEE4C0;margin:0;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;line-height:1.15">Thank you from the bottom of our hearts for sharing in our special day</h2>
+<div style="margin-top:48px">
+<a href="https://www.zola.com/registry/carolineandjake" target="_blank" style="display:inline-block;padding:16px 52px;border:1px solid rgba(238,228,192,0.5);border-radius:100px;color:#EEE4C0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s" onmouseover="this.style.background='rgba(238,228,192,0.12)'" onmouseout="this.style.background='transparent'">View Registry</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ══ THINGS TO DO ══ -->
+<div id="page-activities" class="page">
+<div style="padding:clamp(80px,12vw,140px) 24px clamp(40px,6vw,60px);text-align:center">
+<h2 style="font-family:'Cormorant',serif;font-size:clamp(32px,6vw,64px);color:#741630;margin:0 auto;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;line-height:1.15;max-width:800px">Check out these fun things to do when you're not busy celebrating</h2>
+</div>
+<div id="activitiesList" style="max-width:900px;margin:0 auto;padding:20px 32px clamp(80px,10vw,120px)"></div>
+</div>
+
+<!-- ══ FAQ ══ -->
+<div id="page-faq" class="page">
+<div style="padding:clamp(80px,12vw,120px) 24px 0;text-align:center">
+<p style="font-size:clamp(11px,1.2vw,13px);letter-spacing:0.3em;text-transform:uppercase;color:#741630;margin:0 0 20px;font-weight:500">Questions</p>
+<h2 style="font-family:'Cormorant',serif;font-size:clamp(36px,7vw,64px);color:#741630;margin:0;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">FAQ</h2>
+</div>
+<div id="faqList" style="max-width:700px;margin:0 auto;padding:48px 32px clamp(80px,10vw,120px)"></div>
+</div>
+
+<!-- ══ RSVP ══ -->
+<div id="page-rsvp" class="page">
+<div style="background:#555634;padding:clamp(80px,14vw,160px) 24px;text-align:center">
+<h2 style="font-family:'Cormorant',serif;font-size:clamp(40px,9vw,90px);color:#EEE4C0;margin:0;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Reply Now</h2>
+</div>
+<div id="rsvpSuccess" style="display:none;text-align:center;padding:clamp(80px,12vw,120px) 24px;animation:fadeIn 0.4s ease">
+<img src="./assets/logo.jpg" style="width:80px;height:auto;mix-blend-mode:multiply;opacity:0.12;margin-bottom:32px" alt="">
+<h3 style="font-family:'Cormorant',serif;font-size:clamp(28px,5vw,44px);color:#741630;margin:0 0 16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Thank You</h3>
+<p style="font-size:18px;color:#282A16;margin:0;line-height:1.7;font-weight:300">We've received your RSVP and can't wait to celebrate with you.</p>
+</div>
+<div id="rsvpForm" style="max-width:520px;margin:0 auto;padding:clamp(60px,8vw,100px) 24px clamp(80px,10vw,120px)">
+<form onsubmit="submitRsvp(event)">
+<label style="display:block;margin-bottom:36px">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#741630;font-weight:500">Full Name</span>
+<input type="text" id="rsvpName" style="display:block;border:none;border-bottom:1px solid rgba(40,42,22,0.2);background:transparent;font-size:18px;padding:14px 0;width:100%;color:#282A16;outline:none">
+</label>
+<label style="display:block;margin-bottom:36px">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#741630;font-weight:500">Email</span>
+<input type="email" id="rsvpEmail" style="display:block;border:none;border-bottom:1px solid rgba(40,42,22,0.2);background:transparent;font-size:18px;padding:14px 0;width:100%;color:#282A16;outline:none">
+</label>
+<div style="margin-bottom:36px">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#741630;font-weight:500;display:block;margin-bottom:14px">Will You Be Attending?</span>
+<div style="display:flex;gap:12px" id="attendingBtns">
+<button type="button" onclick="setAttending('yes')" id="btnYes" style="flex:1;padding:14px;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-radius:100px;border:1px solid rgba(40,42,22,0.25);background:transparent;color:#282A16">Joyfully Accept</button>
+<button type="button" onclick="setAttending('no')" id="btnNo" style="flex:1;padding:14px;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-radius:100px;border:1px solid rgba(40,42,22,0.25);background:transparent;color:#282A16">Regretfully Decline</button>
+</div>
+</div>
+<label style="display:block;margin-bottom:36px">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#741630;font-weight:500">Number of Guests</span>
+<select id="rsvpGuests" style="display:block;border:none;border-bottom:1px solid rgba(40,42,22,0.2);background:transparent;font-size:18px;padding:14px 0;width:100%;color:#282A16;outline:none;-webkit-appearance:none">
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+</select>
+</label>
+<label style="display:block;margin-bottom:36px">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#741630;font-weight:500">Dietary Restrictions</span>
+<input type="text" id="rsvpDietary" placeholder="e.g. vegetarian, gluten-free" style="display:block;border:none;border-bottom:1px solid rgba(40,42,22,0.2);background:transparent;font-size:18px;padding:14px 0;width:100%;color:#282A16;outline:none">
+</label>
+<label style="display:block;margin-bottom:36px">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#741630;font-weight:500">Song Request</span>
+<input type="text" id="rsvpSong" placeholder="What gets you on the dance floor?" style="display:block;border:none;border-bottom:1px solid rgba(40,42,22,0.2);background:transparent;font-size:18px;padding:14px 0;width:100%;color:#282A16;outline:none">
+</label>
+<label style="display:block;margin-bottom:40px">
+<span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#741630;font-weight:500">Message for the Couple</span>
+<textarea id="rsvpMessage" style="display:block;border:1px solid rgba(40,42,22,0.15);background:transparent;font-size:18px;padding:14px 16px;width:100%;color:#282A16;outline:none;min-height:100px;resize:vertical;margin-top:10px"></textarea>
+</label>
+<button type="submit" style="display:block;width:100%;padding:18px;background:none;border:1px solid #741630;border-radius:100px;color:#741630;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s" onmouseover="this.style.background='#741630';this.style.color='#EEE4C0'" onmouseout="this.style.background='none';this.style.color='#741630'">Send RSVP</button>
+</form>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#282A16;padding:clamp(48px,6vw,72px) 24px;text-align:center">
+<img src="./assets/logo.jpg" style="width:40px;height:auto;mix-blend-mode:screen;opacity:0.15;margin-bottom:20px" alt="">
+<div style="display:flex;align-items:baseline;justify-content:center;gap:8px">
+<span style="font-family:'Cormorant',serif;font-size:16px;color:#EEE4C0;letter-spacing:0.12em;text-transform:uppercase;font-weight:600">Caroline</span>
+<span style="font-size:15px;color:#CDD278;font-style:italic;font-weight:300">and</span>
+<span style="font-family:'Cormorant',serif;font-size:16px;color:#EEE4C0;letter-spacing:0.12em;text-transform:uppercase;font-weight:600">Jake</span>
+</div>
+<p style="font-size:clamp(11px,1.2vw,12px);letter-spacing:0.2em;text-transform:uppercase;color:rgba(238,228,192,0.4);margin:16px 0 0;font-weight:300">September 5, 2027 · Lake Placid, New York</p>
+</footer>
+
+<script>
+// ─── Supabase config ───
+// Replace these with your Supabase project values
+const SUPABASE_URL = 'https://wuomkjsmcxwxdqhgrxfx.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1b21ranNtY3h3eGRxaGdyeGZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MTc3NDMsImV4cCI6MjEwNDI5Mzc0M30.I-MvPeiJVPEoJFpw2BSmc2SPD3Ub9z8jQzj897HeBYI';
+
+// ─── Navigation ───
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) {
+    el.classList.add('active');
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = 'fadeIn 0.5s ease';
+  }
+  document.getElementById('menuOverlay').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function toggleMenu() {
+  const m = document.getElementById('menuOverlay');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+
+// ─── "Can't Make It" form → Supabase ───
+async function submitCantMakeIt(e) {
+  e.preventDefault();
+  const firstName = document.getElementById('cmFirstName').value.trim();
+  const lastName = document.getElementById('cmLastName').value.trim();
+  const comment = document.getElementById('cmComment').value.trim();
+
+  if (SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
+    try {
+      await fetch(SUPABASE_URL + '/rest/v1/not_coming', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          first_name: firstName,
+          last_name: lastName,
+          comment: comment || null
+        })
+      });
+    } catch (err) {
+      console.error('Supabase error:', err);
+    }
+  }
+
+  document.getElementById('cantMakeItForm').style.display = 'none';
+  document.getElementById('cantMakeItSuccess').style.display = 'block';
+}
+
+// ─── RSVP ───
+let rsvpAttending = '';
+function setAttending(val) {
+  rsvpAttending = val;
+  const active = 'flex:1;padding:14px;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-radius:100px;border:1px solid #741630;background:#741630;color:#EEE4C0';
+  const inactive = 'flex:1;padding:14px;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-radius:100px;border:1px solid rgba(40,42,22,0.25);background:transparent;color:#282A16';
+  document.getElementById('btnYes').style.cssText = val === 'yes' ? active : inactive;
+  document.getElementById('btnNo').style.cssText = val === 'no' ? active : inactive;
+}
+
+function submitRsvp(e) {
+  e.preventDefault();
+  document.getElementById('rsvpForm').style.display = 'none';
+  document.getElementById('rsvpSuccess').style.display = 'block';
+}
+
+// ─── Dynamic content ───
+const events = [
+  { date: 'September 3, 2027', name: 'Welcome Cocktails', venue: 'Whiteface Lodge', time: '7pm in the Evening', attire: 'Smart Casual', imgFirst: true },
+  { date: 'September 4, 2027', name: 'Rehearsal Dinner', venue: 'Location TBD', time: '6:30pm in the Evening', attire: 'Cocktail Attire', imgFirst: false },
+  { date: 'September 5, 2027', name: 'The Ceremony', venue: 'Location TBD', time: 'To Begin at 3:30 PM', attire: 'Formal', imgFirst: true },
+  { date: 'September 6, 2027', name: 'Farewell Brunch', venue: 'Location TBD', time: '10am Through 1pm', attire: 'City Attire', imgFirst: false }
+];
+
+const hotels = [
+  { name: 'Whiteface Lodge', rate: '$289', code: 'CAROLINEANDJAKE', phone: '(518) 523-0505', bookUrl: 'https://www.thewhitefacelodge.com/' },
+  { name: 'High Peaks Resort', rate: '$219', code: 'CJ2027', phone: '(518) 523-4411', bookUrl: 'https://www.highpeaksresort.com/' },
+  { name: 'The Laurel Hotel', rate: '$199', code: 'CJWEDDING', phone: '(518) 523-3500', bookUrl: 'https://reservations.laurellakeplacid.com/9883277?groupID=5465942#/datesofstay' }
+];
+
+const activities = [
+  { name: 'Visit the Olympic Sites', desc: 'Explore the Olympic Museum, watch athletes at the ski jump, or try the bobsled experience at Mt. Van Hoevenberg.' },
+  { name: 'Ride to the Top of Whiteface Mountain', desc: 'Take the Cloudsplitter Gondola or drive the Veterans Memorial Highway for panoramic Adirondack views.' },
+  { name: 'Paddle on Mirror Lake', desc: 'Rent kayaks, canoes, or paddleboards for a peaceful morning on the water right in the village.' },
+  { name: 'Stroll Down Main Street', desc: 'Browse local boutiques, art galleries, and outdoor shops with great coffee stops throughout.' },
+  { name: 'Hike the High Peaks', desc: 'Trails for every level in the Adirondacks. Ask us for recommendations suited to your experience.' },
+  { name: 'Eat and Drink Your Way Around Town', desc: "Craft breweries, farm-to-table restaurants, and local creameries you won't want to miss." }
+];
+
+const faqs = [
+  { q: 'What is the dress code?', a: 'Formal attire is requested for the ceremony and reception. Think floor-length gowns, cocktail dresses, suits, or tuxedos.' },
+  { q: 'Can I bring a plus one?', a: 'Please refer to your invitation for details on plus ones. If you have questions, reach out to us directly.' },
+  { q: 'Will there be transportation?', a: 'Yes! Shuttle service will run between all three hotel blocks and the venue throughout the weekend.' },
+  { q: 'Is the ceremony indoors or outdoors?', a: 'The ceremony will be outdoors, weather permitting. We will have a backup indoor plan in case of rain.' },
+  { q: 'Are children invited?', a: "We love your little ones, but this will be an adults-only celebration. Thank you for understanding." },
+  { q: 'What if I have dietary restrictions?', a: 'Please note any dietary restrictions or allergies in your RSVP and we will make sure you are taken care of.' }
+];
+
+function renderSchedule() {
+  const c = document.getElementById('scheduleEvents');
+  c.innerHTML = events.map(evt => {
+    const photo = `<div style="flex:1 1 50%;min-width:320px;min-height:clamp(380px,50vw,560px);background:#555634;display:flex;align-items:center;justify-content:center"><span style="font-family:monospace;font-size:11px;color:rgba(238,228,192,0.25);text-transform:uppercase;letter-spacing:2px">photo</span></div>`;
+    const info = `<div style="flex:1 1 50%;min-width:320px;min-height:clamp(380px,50vw,560px);background:#EEE4C0;display:flex;align-items:center;justify-content:center;padding:48px 32px;text-align:center"><div>
+      <p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.2em;text-transform:uppercase;color:#741630;margin:0 0 16px;font-weight:500">${evt.date}</p>
+      <h3 style="font-family:'Cormorant',serif;font-size:clamp(32px,5vw,56px);color:#741630;margin:0;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;line-height:1.1">${evt.name}</h3>
+      <div style="margin-top:28px">
+        <p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:#282A16;margin:0;font-weight:500;line-height:2.2">${evt.venue}</p>
+        <p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:#282A16;margin:0;font-weight:500;line-height:2.2">${evt.time}</p>
+        <p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:#282A16;margin:0;font-weight:500;line-height:2.2">${evt.attire}</p>
+      </div></div></div>`;
+    return `<div style="display:flex;flex-wrap:wrap">${evt.imgFirst ? photo + info : info + photo}</div>`;
+  }).join('');
+}
+
+function renderHotels() {
+  document.getElementById('hotelCards').innerHTML = hotels.map(h => `
+    <div style="flex:1 1 33%;min-width:280px;text-align:center;padding:40px clamp(16px,3vw,40px);border-left:1px solid rgba(238,228,192,0.1)">
+      <h3 style="font-family:'Cormorant',serif;font-size:clamp(28px,4vw,44px);color:#EEE4C0;margin:0;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;line-height:1.15">${h.name}</h3>
+      <div style="margin-top:28px">
+        <p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:#EEE4C0;margin:0;font-weight:400;line-height:2.2">${h.rate} per night</p>
+        <p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:#EEE4C0;margin:0;font-weight:400;line-height:2.2">Book with code: ${h.code}</p>
+        <p style="font-size:clamp(12px,1.3vw,14px);letter-spacing:0.15em;text-transform:uppercase;color:rgba(238,228,192,0.6);margin:0;font-weight:400;line-height:2.2">${h.phone}</p>
+      </div>
+      <div style="margin-top:32px">
+        <a href="${h.bookUrl}" target="_blank" style="display:inline-block;padding:14px 40px;border:1px solid rgba(238,228,192,0.4);border-radius:100px;color:#EEE4C0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s">Book a Room</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderActivities() {
+  const c = document.getElementById('activitiesList');
+  c.innerHTML = activities.map(a => `
+    <div style="border-top:1px solid rgba(40,42,22,0.15);padding:clamp(28px,4vw,44px) 0;text-align:center">
+      <p style="font-size:clamp(14px,1.5vw,17px);letter-spacing:0.15em;text-transform:uppercase;color:#741630;margin:0;font-weight:500">${a.name}</p>
+      <p style="font-size:clamp(14px,1.4vw,16px);color:#282A16;margin:10px 0 0;font-weight:300;max-width:600px;display:inline-block;line-height:1.7">${a.desc}</p>
+    </div>
+  `).join('') + '<div style="border-top:1px solid rgba(40,42,22,0.15)"></div>';
+}
+
+const faqOpen = {};
+function renderFaqs() {
+  document.getElementById('faqList').innerHTML = faqs.map((f, i) => `
+    <div style="border-top:1px solid rgba(40,42,22,0.15)">
+      <div onclick="toggleFaq(${i})" style="padding:clamp(20px,3vw,28px) 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px">
+        <p style="font-size:clamp(15px,1.5vw,18px);color:#282A16;margin:0;font-weight:500;letter-spacing:0.03em">${f.q}</p>
+        <span style="font-size:22px;color:#741630;flex:none;line-height:1;font-weight:300">${faqOpen[i] ? '−' : '+'}</span>
+      </div>
+      ${faqOpen[i] ? `<p style="font-size:clamp(14px,1.4vw,17px);color:#555634;margin:0 0 24px;line-height:1.8;font-weight:300;animation:fadeIn 0.2s ease">${f.a}</p>` : ''}
+    </div>
+  `).join('') + '<div style="border-top:1px solid rgba(40,42,22,0.15)"></div>';
+}
+
+function toggleFaq(i) {
+  faqOpen[i] = !faqOpen[i];
+  renderFaqs();
+}
+
+renderSchedule();
+renderHotels();
+renderActivities();
+renderFaqs();
+</script>
+</body>
+</html>
