@@ -578,7 +578,7 @@ class Component extends DCLogic {
     const { page, menuOpen, faqOpen, rsvp, submitted, winW } = this.state;
     const rsvpOpen = this.props.rsvpOpen ?? true;
     const isDesktop = winW >= 860;
-    const pages = [['story','Our Story'],['schedule','Weekend'],['hotels','Stay'],['activities','Explore'],['registry','Registry'],['faq','FAQ'],['rsvp','RSVP']];
+    const pages = [['story','Our Story'],['schedule','Weekend'],['hotels','Stay'],['activities','Explore'],['registry','Registry'],['faq','FAQ'],['rsvp','Regrets']];
     const nav = pages.map(([k, label]) => ({ label, go: this.go(k), active: page === k }));
     const navLinks = nav.filter(n => n.label !== 'RSVP'), navL = nav.slice(0, 4), navR = nav.slice(4);
     const descs = ['Drinks by the fire to kick off the weekend.', 'An evening with family and the wedding party.', 'Vows at the water, then dinner and dancing into the night.', 'One more meal together before everyone heads home.'];
