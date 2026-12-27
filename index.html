@@ -42,7 +42,7 @@ a:hover { color:#4E3023; }
 <!-- HOME: hero below the top bar -->
 <sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
 <div style="height:50px"></div>
-<div data-photo="" style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#222A00"><div style="position:absolute;inset:0;z-index:1;background:rgba(0,0,0,0.1);pointer-events:none"></div><video src="./uploads/Hero_Video.mp4" poster="./uploads/photos-1794699776142-nng2.jpg" autoplay="" muted="" loop="" playsInline="" preload="auto" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover"></video><div data-bigtitle-wrap="" style="position: absolute; left: 0; right: 0; bottom: 7px; z-index: 2; padding: clamp(12px,2vw,28px) clamp(16px,3.5vw,50px); text-align: center; pointer-events: none; height: 0px"></div><div data-bigtitle="" style="font-family: mon-nicolette-toscane,serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 12vw; color: #D0301A; white-space: nowrap; width: 249px; text-align: center; position: static">Caroline and Jake</div></div>
+<div data-photo="" style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#222A00"><div style="position:absolute;inset:0;z-index:1;background:rgba(0,0,0,0.1);pointer-events:none"></div><video src="./uploads/Hero_Video.mp4" poster="./uploads/photos-1794699776142-nng2.jpg" autoplay="" muted="true" loop="true" playsinline="" webkit-playsinline="" preload="auto" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover"></video><div data-bigtitle-wrap="" style="position: absolute; left: 0; right: 0; bottom: 7px; z-index: 2; padding: clamp(12px,2vw,28px) clamp(16px,3.5vw,50px); text-align: center; pointer-events: none; height: 0px"></div><div data-bigtitle="" style="font-family: mon-nicolette-toscane,serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 12vw; color: #D0301A; white-space: nowrap; width: 249px; text-align: center; position: static">Caroline and Jake</div></div>
 </sc-if>
 <header data-hdr="" style="position:fixed;left:0;right:0;top:0;z-index:100;height:50px;background:#EEEAE0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-left:clamp(16px,3.5vw,50px);padding-right:clamp(16px,3.5vw,50px)"><span onClick="{{ goRegrets }}" style="font-family:garamond-premier-pro,serif;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;justify-self:start;background:#660C21;color:#EDD596;padding:7px 12px;cursor:pointer" style-hover="background:#4E3023">Regrets →</span><span data-hdr-name="" onClick="{{ goHome }}" style="font-family:mon-nicolette-toscane;font-size:clamp(22px,2.6vw,36px);color:#660C21;cursor:pointer;text-transform:uppercase;white-space:nowrap;line-height:1">Caroline and Jake</span><span onClick="{{ toggleMenu }}" style="font-family:garamond-premier-pro-subhead,serif;justify-self:end;font-size:clamp(15px,1.4vw,20px);letter-spacing:0.08em;text-transform:uppercase;color:#660C21;cursor:pointer;font-weight:400">Menu</span></header>
 <sc-if value="{{ notHome }}"><div style="height:50px"></div></sc-if>
@@ -105,56 +105,20 @@ a:hover { color:#4E3023; }
 </div>
 </sc-for>
 </div>
-<div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px">
-<button type="button" onClick="{{ toggleGalEdit }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">{{ galEditLabel }}</button>
-<sc-if value="{{ galEdit }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ resetGal }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">Reset all</button></sc-if>
-</div>
-<sc-if value="{{ galSelMain }}" hint-placeholder-val="{{ false }}">
-<div style="position:sticky;top:96px;z-index:40;background:#EEEAE0;border:1px solid #660C21;padding:16px 20px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;font-family:garamond-premier-pro,serif;font-size:14px;color:#4E3023">
-<img src="{{ galSel.src }}" alt="" style="width:56px;height:56px;object-fit:cover">
-<label style="display:flex;flex-direction:column;gap:4px;flex:1 1 140px">Horizontal<input type="range" min="0" max="100" value="{{ galSel.x }}" data-k="x" onInput="{{ galSlide }}" style="accent-color:#660C21"></label>
-<label style="display:flex;flex-direction:column;gap:4px;flex:1 1 140px">Vertical<input type="range" min="0" max="100" value="{{ galSel.y }}" data-k="y" onInput="{{ galSlide }}" style="accent-color:#660C21"></label>
-<label style="display:flex;flex-direction:column;gap:4px;flex:1 1 140px">Zoom<input type="range" min="100" max="250" value="{{ galSel.z }}" data-k="z" onInput="{{ galSlide }}" style="accent-color:#660C21"></label>
-<div style="display:flex;gap:6px;flex-wrap:wrap">
-<button type="button" onClick="{{ galLeft }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">← Move</button>
-<button type="button" onClick="{{ galRight }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">Move →</button>
-<button type="button" onClick="{{ galToggleHide }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">{{ galHideLabel }}</button>
-<button type="button" onClick="{{ galDeselect }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">Done</button>
-</div>
-</div>
-</sc-if>
 <div style="display:grid;grid-template-columns:repeat({{ galCols }},minmax(0,1fr));gap:clamp(3px,0.5vw,8px)">
 <sc-for list="{{ galMain }}" as="g" hint-placeholder-count="12">
-<div onClick="{{ galPick }}" data-src="{{ g.src }}" data-tag="{{ g.tag }}" style="position:relative;aspect-ratio:1/1;overflow:hidden;background:#4E3023;cursor:{{ g.cursor }};opacity:{{ g.opacity }};outline:{{ g.outline }};outline-offset:2px">
-<img src="{{ g.src }}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:{{ g.pos }};transform:scale({{ g.scale }});transform-origin:{{ g.pos }}">
+<div data-src="{{ g.src }}" style="position:relative;aspect-ratio:1/1;overflow:hidden;background:#4E3023">
+<img src="{{ g.src }}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:cover">
 </div>
 </sc-for>
 </div>
 <section style="margin-top:clamp(64px,9vw,128px);display:flex;flex-direction:column;gap:clamp(20px,2.5vw,32px)">
 <span style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#660C21;font-weight:400;border-top:1px solid #660C21;padding-top:16px">The Proposal</span>
 <p style="font-family:garamond-premier-pro,serif;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:#4E3023;margin:0;max-width:640px;text-wrap:pretty">{{ proposalText }}</p>
-<div><div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px">
-<button type="button" onClick="{{ toggleGalEdit }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">{{ galEditLabel }}</button>
-<sc-if value="{{ galEdit }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ resetGal }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">Reset all</button></sc-if>
-</div>
-<sc-if value="{{ galSelProp }}" hint-placeholder-val="{{ false }}">
-<div style="position:sticky;top:96px;z-index:40;background:#EEEAE0;border:1px solid #660C21;padding:16px 20px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;font-family:garamond-premier-pro,serif;font-size:14px;color:#4E3023">
-<img src="{{ galSel.src }}" alt="" style="width:56px;height:56px;object-fit:cover">
-<label style="display:flex;flex-direction:column;gap:4px;flex:1 1 140px">Horizontal<input type="range" min="0" max="100" value="{{ galSel.x }}" data-k="x" onInput="{{ galSlide }}" style="accent-color:#660C21"></label>
-<label style="display:flex;flex-direction:column;gap:4px;flex:1 1 140px">Vertical<input type="range" min="0" max="100" value="{{ galSel.y }}" data-k="y" onInput="{{ galSlide }}" style="accent-color:#660C21"></label>
-<label style="display:flex;flex-direction:column;gap:4px;flex:1 1 140px">Zoom<input type="range" min="100" max="250" value="{{ galSel.z }}" data-k="z" onInput="{{ galSlide }}" style="accent-color:#660C21"></label>
-<div style="display:flex;gap:6px;flex-wrap:wrap">
-<button type="button" onClick="{{ galLeft }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">← Move</button>
-<button type="button" onClick="{{ galRight }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">Move →</button>
-<button type="button" onClick="{{ galToggleHide }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">{{ galHideLabel }}</button>
-<button type="button" onClick="{{ galDeselect }}" style="font-family:garamond-premier-pro,serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 14px;border:1px solid #660C21;background:transparent;color:#660C21;cursor:pointer">Done</button>
-</div>
-</div>
-</sc-if>
-<div style="display:grid;grid-template-columns:repeat({{ galCols }},minmax(0,1fr));gap:clamp(3px,0.5vw,8px)">
+<div><div style="display:grid;grid-template-columns:repeat({{ galCols }},minmax(0,1fr));gap:clamp(3px,0.5vw,8px)">
 <sc-for list="{{ galProposal }}" as="g" hint-placeholder-count="12">
-<div onClick="{{ galPick }}" data-src="{{ g.src }}" data-tag="{{ g.tag }}" style="position:relative;aspect-ratio:1/1;overflow:hidden;background:#4E3023;cursor:{{ g.cursor }};opacity:{{ g.opacity }};outline:{{ g.outline }};outline-offset:2px">
-<img src="{{ g.src }}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:{{ g.pos }};transform:scale({{ g.scale }});transform-origin:{{ g.pos }}">
+<div data-src="{{ g.src }}" style="position:relative;aspect-ratio:1/1;overflow:hidden;background:#4E3023">
+<img src="{{ g.src }}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:cover">
 </div>
 </sc-for>
 </div>
@@ -420,7 +384,10 @@ class Component extends DCLogic {
     const bigText = document.querySelector('[data-bigtitle]');
     const hd = document.querySelector('[data-hdr]');
     const ph = document.querySelector('[data-photo]');
-    if (ph) { const v = ph.querySelector('video'); if (v) { v.loop = true; if (!v.muted) { v.muted = true; v.defaultMuted = true; } if (v.paused) { v.play && v.play().catch(() => {}); } } }
+    // Start the hero video once per element. Retrying on scroll makes phones reopen the player after it's dismissed.
+    // playsinline must stay lowercase in the markup: the renderer drops playsInline="", and iPhones then go full-screen.
+    const v = ph && ph.querySelector('video');
+    if (v && !v._started) { v._started = true; v.loop = v.muted = v.defaultMuted = v.playsInline = true; if (v.paused) v.play().catch(() => {}); }
     if (this.state.page !== 'home' || !bigWrap) {
       if (hdrName) { hdrName.style.opacity = '1'; hdrName.style.pointerEvents = ''; }
       if (hd) { hd.style.top = '0'; hd.style.background = '#EEEAE0'; hd.style.borderBottom = 'none'; }
@@ -540,7 +507,6 @@ class Component extends DCLogic {
       el.style.transform = `translate3d(0,${el._py.toFixed(1)}px,0)`;
     });
   }
-  galSave(g) { this.setState({ gal: g }); try { localStorage.setItem('cjGallery', JSON.stringify(g)); } catch (e) {} }
   galPick(list, key) {
     if (!this._galPick) this._galPick = {};
     const ok = new Set(list.map(i => i.src));
@@ -554,24 +520,10 @@ class Component extends DCLogic {
     return p.map(s => by[s]);
   }
   galVals(all, winW) {
-    if (!this.state.gal) { let g = null; try { g = JSON.parse(localStorage.getItem('cjGallery')); } catch (e) {} this.state.gal = g || { order: [], cfg: {} }; }
-    const gal = this.state.gal, edit = !!this.state.galEdit, sel = this.state.galSel;
-    const known = new Set(all.map(a => a.src)), byS = Object.fromEntries(all.map(a => [a.src, a]));
-    const order = [...gal.order.filter(s => known.has(s)), ...all.map(a => a.src).filter(s => !gal.order.includes(s))];
-    const cfg = s => ({ x: 50, y: 50, z: 100, hidden: false, ...(gal.cfg[s] || {}) });
-    const items = order.filter(s => edit || !cfg(s).hidden).map(s => { const c = cfg(s); return { src: s, tag: byS[s].tag, pos: c.x + '% ' + c.y + '%', scale: c.z / 100, opacity: c.hidden ? 0.3 : 1, outline: edit && sel === s ? '2px solid #660C21' : 'none', cursor: edit ? 'pointer' : 'default' }; });
-    const upd = (patch) => { const g = this.state.gal; this.galSave({ ...g, cfg: { ...g.cfg, [sel]: { ...cfg(sel), ...patch } } }); };
-    const move = (d) => { const grp = order.filter(s => byS[s].tag === byS[sel].tag); const gi = grp.indexOf(sel), gj = gi + d; if (gi < 0 || gj < 0 || gj >= grp.length) return; const i = order.indexOf(sel), j = order.indexOf(grp[gj]); const o = [...order]; [o[i], o[j]] = [o[j], o[i]]; this.galSave({ ...this.state.gal, order: o }); };
-    const sc = sel ? cfg(sel) : null;
     return {
-      galMain: edit ? items.filter(i => i.tag !== 'Proposal') : this.galPick(items.filter(i => i.tag !== 'Proposal'), 'main'), galProposal: edit ? items.filter(i => i.tag === 'Proposal') : this.galPick(items.filter(i => i.tag === 'Proposal'), 'proposal'), galCols: winW < 700 ? 3 : 6, galEdit: edit, galEditLabel: edit ? 'Finish editing' : 'Edit gallery',
-      galSelMain: edit && !!sel && byS[sel].tag !== 'Proposal', galSelProp: edit && !!sel && byS[sel].tag === 'Proposal', galSel: sel ? { src: sel, ...sc } : {}, galHideLabel: sc && sc.hidden ? 'Show photo' : 'Hide photo',
-      toggleGalEdit: () => this.setState(s => ({ galEdit: !s.galEdit, galSel: null })),
-      resetGal: () => { if (confirm('Reset all crops, order and hidden photos?')) { this.galSave({ order: [], cfg: {} }); this.setState({ galSel: null }); } },
-      galPick: (e) => { if (edit) this.setState({ galSel: e.currentTarget.dataset.src }); },
-      galSlide: (e) => upd({ [e.target.dataset.k]: +e.target.value }),
-      galLeft: () => move(-1), galRight: () => move(1),
-      galToggleHide: () => upd({ hidden: !sc.hidden }), galDeselect: () => this.setState({ galSel: null })
+      galMain: this.galPick(all.filter(i => i.tag !== 'Proposal'), 'main'),
+      galProposal: this.galPick(all.filter(i => i.tag === 'Proposal'), 'proposal'),
+      galCols: winW < 700 ? 3 : 6
     };
   }
   goTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
